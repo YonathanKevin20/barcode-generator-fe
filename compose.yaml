@@ -4,6 +4,8 @@ services:
     user: "${MY_UID}:${MY_GID}"
     ports:
       - "3000:3000"
+    environment:
+      - NUXT_API_BASE_URL=http://api:8080/api
     networks:
       - barcode_generator_network
     restart: unless-stopped
@@ -16,6 +18,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+      start_period: 10s
 
 networks:
   barcode_generator_network:
