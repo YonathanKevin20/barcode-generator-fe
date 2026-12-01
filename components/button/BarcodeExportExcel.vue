@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import ExcelJS from 'exceljs'
 import type { Barcode } from '~/types/barcode'
 
 const props = defineProps<{
@@ -44,6 +43,8 @@ const exportExcel = async () => {
     toast.add({ title: 'No barcodes found' })
     return
   }
+
+  const ExcelJS = (await import('exceljs')).default
 
   const convertedArray = dataItems.value.map((d, index) => [
     index + 1,

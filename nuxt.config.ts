@@ -57,5 +57,12 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     apiBaseUrl: ''
+  },
+
+  vite: {
+    build: {
+      // exceljs is a known ~1MB lazy chunk, loaded on the first Excel export click
+      chunkSizeWarningLimit: 1200
+    }
   }
 })
