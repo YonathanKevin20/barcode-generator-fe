@@ -23,7 +23,7 @@ const state = reactive({
 const hidePassword = ref(true)
 
 const route = useRoute()
-const id = route.params.id
+const id = route.params.id as string
 const initState = async () => {
   try {
     const { data } = await $fetchWithToken(`/api/users/${id}`)
